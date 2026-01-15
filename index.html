@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Adviesgenerator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    p {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mini-adviesgenerator</h1>
+  <button id="adviesBtn">Geef mij advies</button>
+  <p id="adviesTekst"></p>
+
+  <script>
+    const activiteiten = [
+      "wandelen",
+      "mediteren",
+      "een dutje doen",
+      "schrijven",
+      "stretching doen"
+    ];
+
+    const themas = [
+      "een kop thee",
+      "je favoriete boek",
+      "rustige muziek",
+      "je telefoon uitzetten",
+      "frisse lucht"
+    ];
+
+    const knop = document.getElementById("adviesBtn");
+    const tekst = document.getElementById("adviesTekst");
+
+    knop.addEventListener("click", () => {
+      const randomActiviteit =
+        activiteiten[Math.floor(Math.random() * activiteiten.length)];
+
+      const randomThema =
+        themas[Math.floor(Math.random() * themas.length)];
+
+      tekst.textContent = `Vandaag moet jij ${randomActiviteit} met ${randomThema}.`;
+    });
+  </script>
+
+</body>
+</html>
